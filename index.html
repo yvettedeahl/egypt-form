@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egypt's Favorites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .video-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: contain; 
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <!-- Main container with a two-column layout -->
+    <div class="flex flex-col md:flex-row w-full max-w-6xl min-h-screen md:min-h-0 rounded-xl shadow-lg overflow-hidden">
+        <!-- Left column for the form, with increased padding -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-white">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Egypt's Favorites</h1>
+            <p class="text-gray-500 mb-6">Let's find out what makes her smile.</p>
+
+            <form id="favorite-form" class="space-y-6">
+                <!-- New name field -->
+                <div>
+                    <label for="yourName" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                    <input type="text" id="yourName" name="yourName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                
+                <div>
+                    <label for="favoriteColor" class="block text-sm font-medium text-gray-700 mb-1">What's Egypt's favorite color right now?</label>
+                    <input type="text" id="favoriteColor" name="favoriteColor" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                
+                <div>
+                    <label for="oneFood" class="block text-sm font-medium text-gray-700 mb-1">If she could only eat one food for the rest of her life, what would it be? 🍕</label>
+                    <input type="text" id="oneFood" name="oneFood" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+
+                <div>
+                    <label for="goToDessert" class="block text-sm font-medium text-gray-700 mb-1">What's her go-to dessert? 🎂</label>
+                    <input type="text" id="goToDessert" name="goToDessert" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+
+                <div>
+                    <label for="favoriteSong" class="block text-sm font-medium text-gray-700 mb-1">What's her favorite song to sing at the top of her lungs? 🎤</label>
+                    <input type="text" id="favoriteSong" name="favoriteSong" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+
+                <div>
+                    <label for="favoriteCharacter" class="block text-sm font-medium text-gray-700 mb-1">Who is her absolute favorite character from a movie or TV show?</label>
+                    <input type="text" id="favoriteCharacter" name="favoriteCharacter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+
+                <div>
+                    <label for="favoriteAnimal" class="block text-sm font-medium text-gray-700 mb-1">What's her favorite animal? 🐾</label>
+                    <input type="text" id="favoriteAnimal" name="favoriteAnimal" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+
+                <!-- New confirmation message and checkbox -->
+                <div class="flex items-start mt-4">
+                    <div class="flex items-center h-5">
+                        <input id="confirmation" name="confirmation" type="checkbox" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded" required>
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label for="confirmation" class="font-medium text-gray-700">Confirmed! I, <span id="name-placeholder">[Your Name Here]</span>, solemnly swear that my answers are 100% genuine and not copied. My loyalty to Queen Egypt is true, and I'm ready to submit my answers and prove how well I know her! Happy 9th Birthday, Egypt! 🎂</label>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-button" class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition duration-200">
+                    Submit Responses
+                </button>
+                
+                <div id="response-message" class="mt-4 text-center font-medium"></div>
+            </form>
+        </div>
+        
+        <!-- Right column for the video -->
+        <div class="hidden md:block w-1/2 rounded-r-xl overflow-hidden">
+            <div class="video-container">
+                <video autoplay loop muted playsinline>
+                    <source src="https://res.cloudinary.com/dyemjxidz/video/upload/v1756667694/Flyer_-_How_Well_Do_You_Know_the_Birthday_Girl_2_fn1gch.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: REPLACE THIS WITH YOUR DEPLOYED GOOGLE APPS SCRIPT URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyyeMNlF9jp-9TYYNFi4Cz-NT2Q089FBCV0WAajCyzzXzbTorJT3MJ6ir9FZ2Qt3eK4/exec';
+
+        const form = document.getElementById('favorite-form');
+        const submitButton = document.getElementById('submit-button');
+        const responseMessage = document.getElementById('response-message');
+        const yourNameInput = document.getElementById('yourName');
+        const namePlaceholder = document.getElementById('name-placeholder');
+
+        // Update the confirmation message as the user types their name
+        yourNameInput.addEventListener('input', (e) => {
+            const name = e.target.value.trim();
+            namePlaceholder.textContent = name || '[Your Name Here]';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            responseMessage.textContent = '';
+            responseMessage.classList.remove('text-green-600', 'text-red-600');
+
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => data[key] = value);
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Required for Google Apps Script with fetch
+                    cache: 'no-cache',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+                
+                // Since we use 'no-cors', we can't read the response body.
+                // We'll assume success for the UI if the fetch call doesn't throw an error.
+                responseMessage.textContent = 'Success! Your responses have been recorded.';
+                responseMessage.classList.add('text-green-600');
+                form.reset();
+                namePlaceholder.textContent = '[Your Name Here]'; // Reset placeholder
+            } catch (error) {
+                console.error('Error:', error);
+                responseMessage.textContent = 'There was an error submitting your responses. Please try again.';
+                responseMessage.classList.add('text-red-600');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Responses';
+            }
+        });
+    </script>
+</body>
+</html>
